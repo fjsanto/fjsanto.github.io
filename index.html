@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fabricio Santos · Software Engineer</title>
-  <meta name="description" content="Fabricio Santos: software engineer building payment microservices in .NET and AI-assisted products in Python and TypeScript.">
+  <meta name="description" content="Fabricio Santos: software engineer building risk and decisioning services in .NET and AI-assisted products in Python and TypeScript.">
   <meta property="og:title" content="Fabricio Santos · Software Engineer">
-  <meta property="og:description" content="Full-stack and backend engineer. Payments at Zip Co, founding engineer at inMOBI.">
+  <meta property="og:description" content="Full-stack and backend engineer. Risk and decisioning at Zip Co, founding engineer at inMOBI, founder of SimpliCare.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial' font-weight='700' font-size='28' fill='white'>FS</text></svg>">
   <style>
@@ -56,6 +56,12 @@
     h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 24px; }
     h3 { font-size: 20px; line-height: 1.3; }
 
+    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 44px; }
+    .mode { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .mode .kicker { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }
+    .mode b { display: block; font-size: 17px; margin: 6px 0; line-height: 1.3; }
+    .mode p { font-size: 15px; color: var(--muted); }
+    @media (max-width: 760px) { .modes { grid-template-columns: 1fr; } }
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }
     .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
     .stat b { display: block; font-size: 26px; letter-spacing: -0.02em; }
@@ -88,6 +94,22 @@
     footer { padding: 48px 0 64px; border-top: 1px solid var(--border); }
     footer p { color: var(--muted); }
     footer .actions { margin-top: 18px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: start; }
+    @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; gap: 28px; } }
+    form.contact { display: grid; gap: 14px; }
+    form.contact label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+    form.contact input, form.contact textarea {
+      font: inherit; font-size: 16px; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; width: 100%;
+    }
+    form.contact textarea { min-height: 140px; resize: vertical; }
+    form.contact input:focus, form.contact textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+    form.contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    form.contact button { justify-self: start; cursor: pointer; font: inherit; }
+    form.contact button:disabled { opacity: .6; cursor: wait; }
+    .form-status { font-size: 15px; min-height: 1.4em; }
+    .form-status.ok { color: #16a34a; }
+    .form-status.err { color: #dc2626; }
   </style>
 </head>
 <body>
@@ -109,9 +131,9 @@
     <h1>Fabricio Santos</h1>
     <p class="role">Software Engineer · Backend, Full-Stack, Distributed Systems, AI</p>
     <p class="lead">
-      I build payment microservices in C# and .NET at <strong>Zip Co</strong>, and I'm the founding engineer of
-      <strong>inMOBI</strong>, an AI-assisted real-estate platform for Mexico that is live in production.
-      7+ years shipping software, with a habit of putting rules into code and tests instead of documents.
+      I ship reliable systems at scale and build products from zero: risk and decisioning services at <strong>Zip Co</strong>,
+      founding engineer of <strong>inMOBI</strong>, and founder of <strong>SimpliCare</strong>.
+      Before software, I ran a licensed care business for 10 years, so I build for the people who use the product.
     </p>
     <div class="actions">
       <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">
@@ -125,11 +147,22 @@
       </a>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b>7+ yrs</b><span>professional engineering</span></div>
-      <div class="stat"><b>~2,100</b><span>commits across 8 repos at inMOBI</span></div>
-      <div class="stat"><b>~690</b><span>merged PRs at inMOBI in 6 months</span></div>
-      <div class="stat"><b>~1,930</b><span>backend tests on real PostgreSQL</span></div>
+    <div class="modes">
+      <div class="mode">
+        <span class="kicker">At scale</span>
+        <b>Zip Co</b>
+        <p>Risk, fraud and decisioning services on a platform serving millions of customers. DDD, event-driven .NET, Kubernetes, on-call.</p>
+      </div>
+      <div class="mode">
+        <span class="kicker">Zero to one</span>
+        <b>inMOBI · SimpliCare · Gondolus</b>
+        <p>Founding engineer of a live AI product, founder of a healthcare SaaS, co-founder of a 15K-user app.</p>
+      </div>
+      <div class="mode">
+        <span class="kicker">Operator</span>
+        <b>10 years running a care business</b>
+        <p>Licensing, compliance, staff and budgets in a regulated industry, now the domain I build software for.</p>
+      </div>
     </div>
   </header>
 
@@ -161,12 +194,31 @@
 
       <article class="job">
         <div class="job-head">
+          <h3>Founder &amp; Engineer <span class="company">· SimpliCare</span></h3>
+          <span class="when">Jun 2025 – Present · Own venture</span>
+        </div>
+        <p class="blurb">Care-management software for California residential care facilities, built from a decade of running one. Pre-launch, in staging.</p>
+        <ul>
+          <li>Replaces the paper and spreadsheet work that state licensing requires: resident admission through discharge, the required state forms with e-signatures, medication records, incident reporting and staff timekeeping.</li>
+          <li>Built solo across 7 repositories (~1,000 commits): a Python/FastAPI backend, a React 19 web app with 160+ Storybook stories, and a Flutter mobile app for caregivers.</li>
+          <li>Contract-first: 12 OpenAPI specifications covering 130 endpoints define the system before code is written.</li>
+          <li>Treats health data as a first-class constraint: SSNs and insurance IDs encrypted at rest with re-authentication to reveal, role-based access per facility, staging limited to synthetic data, and production planned on Azure under a HIPAA business associate agreement.</li>
+          <li>Run as a product, not just a codebase: a vision, a scored roadmap, PRDs and tech designs reviewed by agents, and a launch scope decided against statutory filing deadlines.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React 19</span><span class="tag">Flutter</span>
+          <span class="tag">PostgreSQL</span><span class="tag">OpenAPI</span><span class="tag">HIPAA</span><span class="tag">Stripe</span>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
           <h3>Software Engineer <span class="company">· Zip Co</span></h3>
           <span class="when">Sep 2022 – Present · New York, NY</span>
         </div>
-        <p class="blurb">Buy now, pay later payments platform serving millions of customers.</p>
+        <p class="blurb">Buy now, pay later platform serving millions of customers.</p>
         <ul>
-          <li>Build and maintain payment microservices spanning authentication, orchestration, compliance, fraud, risk, analytics and rewards domains.</li>
+          <li>Build and maintain .NET microservices across risk, fraud, decisioning, compliance, authentication, analytics and rewards domains.</li>
           <li>Design domain aggregates, command handlers and event-driven workflows in C# / .NET 8 using Domain-Driven Design and CQRS across multiple bounded contexts.</li>
           <li>Ship compliance and fraud-signal features with full audit trails, idempotent event handling and real-time risk scoring; maintain a real-time notification gateway.</li>
           <li>Operate production services on Kubernetes with full observability and an on-call rotation; author CI/CD pipelines and review code for DDD patterns, resilience and security.</li>
@@ -194,7 +246,7 @@
           <h3>Co-Owner <span class="company">· One Step at a Time</span></h3>
           <span class="when">2009 – 2019 · Suisun City, CA</span>
         </div>
-        <p class="blurb" style="margin-bottom:0">Co-founded and ran a licensed residential care facility for adults with developmental disabilities for 10 years: regulatory compliance (CA Title 22 / 17), operations, budgeting and staff.</p>
+        <p class="blurb" style="margin-bottom:0">Co-founded and ran a licensed residential care facility for adults with developmental disabilities for 10 years: regulatory compliance (CA Title 22 / 17), operations, budgeting and staff. Living with the paperwork firsthand is what led to SimpliCare.</p>
       </article>
     </div>
   </section>
@@ -216,6 +268,13 @@
           <p><b>Problem:</b> Planning, review and QA across many repositories were slow and inconsistent.</p>
           <p><b>Approach:</b> Agent skills for PR review with checklists, incident triage and sprint automation, plus parallel agent sessions with adversarial review before merge.</p>
           <p><b>Result:</b> A 19-issue epic closed in three days with no bugs found in production QA.</p>
+        </div>
+        <div class="card">
+          <h3>SimpliCare</h3>
+          <div class="meta">2025 – Present · Founder · FastAPI, React, Flutter</div>
+          <p><b>Problem:</b> California's 11,000+ licensed residential care facilities run state compliance on paper and spreadsheets, a real risk in audits.</p>
+          <p><b>Approach:</b> A compliance-first platform shaped around the state forms, with health data protected by design and APIs defined before code.</p>
+          <p><b>Result:</b> Core resident, form and billing modules built; in staging, working toward a compliance-minimum launch.</p>
         </div>
         <div class="card">
           <h3>Gondolus</h3>
@@ -256,14 +315,53 @@
 <footer id="contact">
   <div class="wrap">
     <h2>Contact</h2>
-    <h3>Open to software engineering roles.</h3>
-    <p>Based in Vacaville, CA · open to remote. The best way to reach me is LinkedIn.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://www.linkedin.com/in/fjsantos" target="_blank" rel="noopener">Message me on LinkedIn</a>
-      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+    <div class="contact-grid">
+      <div>
+        <h3>Open to software engineering roles.</h3>
+        <p>Based in Vacaville, CA · open to remote. Send me a message here or reach out on LinkedIn, and I'll get back to you.</p>
+        <div class="actions">
+          <a class="btn" href="https://www.linkedin.com/in/fjsantos" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        </div>
+      </div>
+      <form class="contact" id="contact-form" action="https://formspree.io/f/mpprwqvn" method="POST">
+        <label>Name<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+        <label>Message<textarea name="message" required maxlength="5000"></textarea></label>
+        <input type="hidden" name="_subject" value="Portfolio contact: fjsanto.github.io">
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn primary" type="submit">Send message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('contact-form');
+    var status = form.querySelector('.form-status');
+    var button = form.querySelector('button');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      button.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error();
+          form.reset();
+          status.className = 'form-status ok';
+          status.textContent = 'Thanks, your message was sent. I\'ll reply soon.';
+        })
+        .catch(function () {
+          status.className = 'form-status err';
+          status.textContent = 'Something went wrong. Please try again or reach me on LinkedIn.';
+        })
+        .finally(function () { button.disabled = false; });
+    });
+  })();
+</script>
 
 </body>
 </html>
