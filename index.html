@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fabricio Santos · Software Engineer</title>
+  <meta name="description" content="Fabricio Santos: software engineer building payment microservices in .NET and AI-assisted products in Python and TypeScript.">
+  <meta property="og:title" content="Fabricio Santos · Software Engineer">
+  <meta property="og:description" content="Full-stack and backend engineer. Payments at Zip Co, founding engineer at inMOBI.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial' font-weight='700' font-size='28' fill='white'>FS</text></svg>">
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f6f7f9; --text: #15171a; --muted: #5b6470;
+      --border: #e3e6ea; --accent: #2563eb; --accent-soft: #e8efff;
+      --max: 860px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1013; --surface: #171a1f; --text: #e8eaed; --muted: #9aa3ad;
+        --border: #262a31; --accent: #6b9bff; --accent-soft: #1a2540;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+          backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    nav .name { font-weight: 700; color: var(--text); }
+    nav ul { display: flex; gap: 22px; list-style: none; font-size: 15px; }
+    nav ul a { color: var(--muted); }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+    @media (max-width: 640px) { nav ul { display: none; } }
+
+    header.hero { padding: 88px 24px 56px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; }
+    .hero .role { font-size: 20px; color: var(--muted); margin: 10px 0 22px; }
+    .hero p.lead { font-size: 19px; max-width: 680px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px;
+           font-weight: 600; font-size: 15px; border: 1px solid var(--border); color: var(--text); }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 24px; }
+    h3 { font-size: 20px; line-height: 1.3; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .stat b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+    .stat span { font-size: 14px; color: var(--muted); }
+    @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+    .job { margin-bottom: 40px; }
+    .job:last-child { margin-bottom: 0; }
+    .job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+    .job-head .when { color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .job .company { color: var(--muted); font-weight: 400; }
+    .job .blurb { color: var(--muted); margin: 4px 0 10px; }
+    .job ul { padding-left: 20px; }
+    .job li { margin-bottom: 7px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .card h3 { font-size: 18px; margin-bottom: 6px; }
+    .card .meta { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .card p { font-size: 16px; margin-bottom: 8px; }
+
+    .skills { display: grid; grid-template-columns: 180px 1fr; gap: 12px 24px; }
+    .skills dt { font-weight: 600; }
+    .skills dd { color: var(--muted); }
+    @media (max-width: 640px) { .skills { grid-template-columns: 1fr; gap: 2px; } .skills dd { margin-bottom: 12px; } }
+
+    footer { padding: 48px 0 64px; border-top: 1px solid var(--border); }
+    footer p { color: var(--muted); }
+    footer .actions { margin-top: 18px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Fabricio Santos</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero wrap">
+    <h1>Fabricio Santos</h1>
+    <p class="role">Software Engineer · Backend, Full-Stack, Distributed Systems, AI</p>
+    <p class="lead">
+      I build payment microservices in C# and .NET at <strong>Zip Co</strong>, and I'm the founding engineer of
+      <strong>inMOBI</strong>, an AI-assisted real-estate platform for Mexico that is live in production.
+      7+ years shipping software, with a habit of putting rules into code and tests instead of documents.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>Résumé (PDF)
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/fjsantos" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.1 21 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1v6H9z"/></svg>LinkedIn
+      </a>
+      <a class="btn" href="https://github.com/fjsanto" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>GitHub
+      </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>7+ yrs</b><span>professional engineering</span></div>
+      <div class="stat"><b>~2,100</b><span>commits across 8 repos at inMOBI</span></div>
+      <div class="stat"><b>~690</b><span>merged PRs at inMOBI in 6 months</span></div>
+      <div class="stat"><b>~1,930</b><span>backend tests on real PostgreSQL</span></div>
+    </div>
+  </header>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Founding Engineer / Technical Lead <span class="company">· <a href="https://inmobi.co" target="_blank" rel="noopener">inMOBI</a></span></h3>
+          <span class="when">Apr 2026 – Present · Remote</span>
+        </div>
+        <p class="blurb">AI-assisted real-estate search and pre-sale property catalog for Mexico, live in production.</p>
+        <ul>
+          <li>Designed and built the platform end to end: Next.js/TypeScript public site and staff back office, Python/FastAPI backend, PostgreSQL + PostGIS, Keycloak SSO, shipped with Docker and GitHub Actions. ~2,100 commits across 8 repositories alongside two other engineers.</li>
+          <li>Co-built an OpenAI tool-calling chat assistant that answers property questions through the platform's own services, with PII masking, per-visitor rate limits, a monthly spend cap and automatic fallback. Prices and rankings are always computed by code, never by the model.</li>
+          <li>Built a 0–100 opportunity score (location, value, demand) backed by a LightGBM price model tuned with Optuna and tracked in MLflow, with per-region confidence measured on held-out data.</li>
+          <li>Set up contract-first delivery: 20 OpenAPI specs as the single source of truth, generated clients, CI that fails on drift and rejects breaking changes with oasdiff.</li>
+          <li>Replaced broker spreadsheets with a back office shipped domain by domain behind feature flags: leads, developments, pricing history, media, partner accounts, inventory search and legal documents (45+ migrations).</li>
+          <li>Built the data pipeline: multi-source ingestion with duplicate detection (~1 in 4 listings were duplicates) and enrichment from INEGI, DENUE, SHF and OpenStreetMap; backfilled 2.02M points of interest across 7 states.</li>
+          <li>Implemented Mexican data-protection (LFPDPPP) rules in code (hashed phone numbers, versioned consent, opt-out enforcement, audit records), verified by 123 compliance tests in CI.</li>
+          <li>Ran delivery with Claude Code agents: parallel sessions per repository, architecture-review agents on plans, adversarial multi-reviewer checks before merge. One 19-issue epic closed in three days with no bugs found in production QA.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">TypeScript</span><span class="tag">Next.js</span>
+          <span class="tag">PostgreSQL / PostGIS</span><span class="tag">OpenAI API</span><span class="tag">LightGBM</span><span class="tag">Keycloak</span><span class="tag">Docker</span>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Software Engineer <span class="company">· Zip Co</span></h3>
+          <span class="when">Sep 2022 – Present · New York, NY</span>
+        </div>
+        <p class="blurb">Buy now, pay later payments platform serving millions of customers.</p>
+        <ul>
+          <li>Build and maintain payment microservices spanning authentication, orchestration, compliance, fraud, risk, analytics and rewards domains.</li>
+          <li>Design domain aggregates, command handlers and event-driven workflows in C# / .NET 8 using Domain-Driven Design and CQRS across multiple bounded contexts.</li>
+          <li>Ship compliance and fraud-signal features with full audit trails, idempotent event handling and real-time risk scoring; maintain a real-time notification gateway.</li>
+          <li>Operate production services on Kubernetes with full observability and an on-call rotation; author CI/CD pipelines and review code for DDD patterns, resilience and security.</li>
+          <li>Introduced AI-assisted engineering to the team's workflow, building internal Claude Code skills for pull request review, on-call triage and sprint automation.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">DDD / CQRS</span><span class="tag">Event-driven</span><span class="tag">Kubernetes</span><span class="tag">Azure</span>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Software Engineer, Full Stack <span class="company">· RSI (Revenue Solutions, Inc.)</span></h3>
+          <span class="when">Mar 2019 – Sep 2022 · Roseville, CA</span>
+        </div>
+        <ul>
+          <li>Developed enterprise SaaS tax management and collection software for government clients with C#, .NET Core, React and SQL Server.</li>
+          <li>Built REST APIs, database migrations, stored procedures and schema-evolution tooling; front-end features in React/Redux and internal desktop tools in Electron.</li>
+          <li>Mentored junior developers on Git workflows, environment setup and code review.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Co-Owner <span class="company">· One Step at a Time</span></h3>
+          <span class="when">2009 – 2019 · Suisun City, CA</span>
+        </div>
+        <p class="blurb" style="margin-bottom:0">Co-founded and ran a licensed residential care facility for adults with developmental disabilities for 10 years: regulatory compliance (CA Title 22 / 17), operations, budgeting and staff.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="cards">
+        <div class="card">
+          <h3><a href="https://inmobi.co" target="_blank" rel="noopener">inMOBI platform</a></h3>
+          <div class="meta">2026 – Present · Python, TypeScript, PostgreSQL, OpenAI</div>
+          <p><b>Problem:</b> Property buyers in Mexico had no trustworthy way to compare listings, and sales staff tracked pre-sale inventory in spreadsheets.</p>
+          <p><b>Approach:</b> A contract-first platform with a data pipeline over public sources, a scored search, a guarded LLM assistant and a staff back office.</p>
+          <p><b>Result:</b> Live in production. 20 OpenAPI contracts, ~2,250 automated tests, and inventory moved off spreadsheets into one system of record.</p>
+        </div>
+        <div class="card">
+          <h3>AI-Assisted Engineering Workflow</h3>
+          <div class="meta">2025 – Present · Claude Code, MCP, Bash, TypeScript</div>
+          <p><b>Problem:</b> Planning, review and QA across many repositories were slow and inconsistent.</p>
+          <p><b>Approach:</b> Agent skills for PR review with checklists, incident triage and sprint automation, plus parallel agent sessions with adversarial review before merge.</p>
+          <p><b>Result:</b> A 19-issue epic closed in three days with no bugs found in production QA.</p>
+        </div>
+        <div class="card">
+          <h3>Gondolus</h3>
+          <div class="meta">Co-Founder · 2011 – 2013 · iOS &amp; Android</div>
+          <p><b>Problem:</b> Meeting people nearby with shared interests was hard on mobile.</p>
+          <p><b>Approach:</b> A social discovery app with chat, social feed and proximity-based discovery, built by a team spread across continents that I coordinated.</p>
+          <p><b>Result:</b> 15,000 active users and $25K in seed funding.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt><dd>C#, TypeScript, Python, JavaScript, SQL</dd>
+        <dt>Backend</dt><dd>.NET 8, ASP.NET Core, EF Core, FastAPI, SQLAlchemy, Pydantic, Node.js, REST, OpenAPI</dd>
+        <dt>Frontend</dt><dd>React 19, Next.js, Redux, Tailwind CSS, Radix UI, Storybook, Electron</dd>
+        <dt>AI &amp; ML</dt><dd>OpenAI API &amp; tool calling, LLM safety controls and evals, LightGBM, Claude Code agents &amp; skills, MCP</dd>
+        <dt>Architecture</dt><dd>Domain-Driven Design, CQRS, Event Sourcing, Microservices, Contract-First APIs, ADRs</dd>
+        <dt>Cloud &amp; Infra</dt><dd>Azure, Azure DevOps, Kubernetes, Docker, GitHub Actions, nginx, Keycloak (OIDC), Cloudflare R2</dd>
+        <dt>Data</dt><dd>SQL Server, PostgreSQL, PostGIS, Redis, event-driven messaging, ETL pipelines</dd>
+        <dt>Quality &amp; Ops</dt><dd>pytest, Vitest, Playwright, Chromatic, mypy, Dynatrace, Sentry, Prometheus, PagerDuty</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <h3>B.S. Computer Science</h3>
+      <p style="color:var(--muted)">California State University, Sacramento · 2018</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <h3>Open to software engineering roles.</h3>
+    <p>Based in Vacaville, CA · open to remote. The best way to reach me is LinkedIn.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://www.linkedin.com/in/fjsantos" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
