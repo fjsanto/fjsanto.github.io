@@ -119,6 +119,8 @@
     <a class="name" href="#top">Fabricio Santos</a>
     <ul>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#independent">Independent</a></li>
+      <li><a href="#how-i-work">How I work</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -131,8 +133,8 @@
     <h1>Fabricio Santos</h1>
     <p class="role">Software Engineer · Backend, Full-Stack, Distributed Systems, AI</p>
     <p class="lead">
-      I ship reliable systems at scale and build products from zero: risk and decisioning services at <strong>Zip Co</strong>,
-      founding engineer of <strong>inMOBI</strong>, and founder of <strong>SimpliCare</strong>.
+      Backend engineer at <strong>Zip Co</strong>, designing and shipping compliance, risk and decisioning systems for a platform serving millions of customers.
+      Outside work I build products from zero: founding engineer of <strong>inMOBI</strong> and founder of <strong>SimpliCare</strong>.
       Before software, I ran a licensed care business for 10 years, so I build for the people who use the product.
     </p>
     <div class="actions">
@@ -151,7 +153,7 @@
       <div class="mode">
         <span class="kicker">At scale</span>
         <b>Zip Co</b>
-        <p>Risk, fraud and decisioning services on a platform serving millions of customers. DDD, event-driven .NET, Kubernetes, on-call.</p>
+        <p>Compliance, risk and decisioning services on a platform serving millions of customers. DDD, event-driven .NET, Kubernetes, on-call.</p>
       </div>
       <div class="mode">
         <span class="kicker">Zero to one</span>
@@ -169,6 +171,54 @@
   <section id="experience">
     <div class="wrap">
       <h2>Experience</h2>
+
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Software Engineer <span class="company">· Zip Co</span></h3>
+          <span class="when">Sep 2022 – Present · Remote</span>
+        </div>
+        <p class="blurb">Buy now, pay later platform serving millions of customers. Backend engineer on compliance, risk, decisioning and rewards services in C# / .NET 8 (DDD, CQRS, event-driven).</p>
+        <ul>
+          <li>Designed and led sanctions-monitoring automation: wrote the architecture, built the core pipeline, and modeled the monitoring lifecycle so every state change is auditable. Inactive customers now leave active screening automatically, which cuts regulatory exposure and screening cost.</li>
+          <li>Wrote the architecture for a military active-duty (SCRA) compliance service, aligned several teams on it by working through the open design decisions until almost none were left, and took it into build.</li>
+          <li>Owned a datastore migration end to end, from a document database to SQL, for the promotions and rewards domain: data-model normalization, load testing, a shadow-mode rollout with a kill switch and a backfill. No loss of availability.</li>
+          <li>Root-caused a customer-facing bug that wrongly flagged hardship customers as delinquent, shipped the smallest correct fix with a regression test, and explained the cause and resolution in plain language to customer support.</li>
+          <li>Built a new customer-facing order-issue reporting flow and helped deliver a decline-reason rollout across five services.</li>
+          <li>Ship with rollout safety by default (feature flags, shadow modes, canary gates, kill switches), and leave behind dashboards and runbooks for on-call.</li>
+          <li>Built Claude Code skills for PR review, on-call triage and sprint work. Use AI to pressure-test designs and risk-classify a stale backlog, and review every AI-assisted artifact before it reaches the team.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">DDD / CQRS</span><span class="tag">Event-driven</span><span class="tag">Kubernetes</span><span class="tag">Azure</span>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Software Engineer, Full Stack <span class="company">· RSI (Revenue Solutions, Inc.)</span></h3>
+          <span class="when">Mar 2019 – Sep 2022 · Roseville, CA</span>
+        </div>
+        <ul>
+          <li>Developed enterprise SaaS tax management and collection software for government clients with C#, .NET Core, React and SQL Server.</li>
+          <li>Built REST APIs, database migrations, stored procedures and schema-evolution tooling; front-end features in React/Redux and internal desktop tools in Electron.</li>
+          <li>Mentored junior developers on Git workflows, environment setup and code review.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Co-Owner <span class="company">· One Step at a Time</span></h3>
+          <span class="when">2009 – 2019 · Suisun City, CA</span>
+        </div>
+        <p class="blurb" style="margin-bottom:0">Co-founded and ran a licensed residential care facility for adults with developmental disabilities for 10 years: regulatory compliance (CA Title 22 / 17), operations, budgeting and staff. Living with the paperwork firsthand is what led to SimpliCare.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="independent">
+    <div class="wrap">
+      <h2>Independent work</h2>
+      <p style="color:var(--muted);margin:-8px 0 28px">Side ventures I build outside my full-time role.</p>
 
       <article class="job">
         <div class="job-head">
@@ -210,44 +260,18 @@
           <span class="tag">PostgreSQL</span><span class="tag">OpenAPI</span><span class="tag">HIPAA</span><span class="tag">Stripe</span>
         </div>
       </article>
+    </div>
+  </section>
 
-      <article class="job">
-        <div class="job-head">
-          <h3>Software Engineer <span class="company">· Zip Co</span></h3>
-          <span class="when">Sep 2022 – Present · New York, NY</span>
-        </div>
-        <p class="blurb">Buy now, pay later platform serving millions of customers.</p>
-        <ul>
-          <li>Build and maintain .NET microservices across risk, fraud, decisioning, compliance, authentication, analytics and rewards domains.</li>
-          <li>Design domain aggregates, command handlers and event-driven workflows in C# / .NET 8 using Domain-Driven Design and CQRS across multiple bounded contexts.</li>
-          <li>Ship compliance and fraud-signal features with full audit trails, idempotent event handling and real-time risk scoring; maintain a real-time notification gateway.</li>
-          <li>Operate production services on Kubernetes with full observability and an on-call rotation; author CI/CD pipelines and review code for DDD patterns, resilience and security.</li>
-          <li>Introduced AI-assisted engineering to the team's workflow, building internal Claude Code skills for pull request review, on-call triage and sprint automation.</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">DDD / CQRS</span><span class="tag">Event-driven</span><span class="tag">Kubernetes</span><span class="tag">Azure</span>
-        </div>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <h3>Software Engineer, Full Stack <span class="company">· RSI (Revenue Solutions, Inc.)</span></h3>
-          <span class="when">Mar 2019 – Sep 2022 · Roseville, CA</span>
-        </div>
-        <ul>
-          <li>Developed enterprise SaaS tax management and collection software for government clients with C#, .NET Core, React and SQL Server.</li>
-          <li>Built REST APIs, database migrations, stored procedures and schema-evolution tooling; front-end features in React/Redux and internal desktop tools in Electron.</li>
-          <li>Mentored junior developers on Git workflows, environment setup and code review.</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <h3>Co-Owner <span class="company">· One Step at a Time</span></h3>
-          <span class="when">2009 – 2019 · Suisun City, CA</span>
-        </div>
-        <p class="blurb" style="margin-bottom:0">Co-founded and ran a licensed residential care facility for adults with developmental disabilities for 10 years: regulatory compliance (CA Title 22 / 17), operations, budgeting and staff. Living with the paperwork firsthand is what led to SimpliCare.</p>
-      </article>
+  <section id="how-i-work">
+    <div class="wrap">
+      <h2>How I work</h2>
+      <dl class="skills">
+        <dt>Own it end to end</dt><dd>I take business-critical, ambiguous systems from design through production and stay accountable for how they run afterwards.</dd>
+        <dt>Design before code</dt><dd>I turn fuzzy regulatory and business problems into written designs that engineering, product and compliance agree on before anyone builds.</dd>
+        <dt>Find the real cause</dt><dd>I debug methodically, including in services I don't own, and explain the cause and the fix in plain language to non-engineers.</dd>
+        <dt>Ship safely, verify AI</dt><dd>Feature flags, shadow modes, kill switches and regression tests by default. AI speeds up my work, but I review its output the way I would review a teammate's code.</dd>
+      </dl>
     </div>
   </section>
 
@@ -255,6 +279,13 @@
     <div class="wrap">
       <h2>Projects</h2>
       <div class="cards">
+        <div class="card">
+          <h3>Sanctions Monitoring Automation</h3>
+          <div class="meta">Zip Co · 2025 – 2026 · C#, .NET 8, event-driven</div>
+          <p><b>Problem:</b> Every customer stayed in ongoing sanctions screening, including many who were no longer active. That added regulatory noise and recurring cost.</p>
+          <p><b>Approach:</b> I designed an auditable monitoring lifecycle and an automated pipeline that moves inactive customers out of active screening, released behind feature flags with a monitoring plan.</p>
+          <p><b>Result:</b> In production and removing inactive customers from screening automatically, with lower screening cost and a full audit trail for compliance.</p>
+        </div>
         <div class="card">
           <h3><a href="https://inmobi.co" target="_blank" rel="noopener">inMOBI platform</a></h3>
           <div class="meta">2026 – Present · Python, TypeScript, PostgreSQL, OpenAI</div>
