@@ -121,7 +121,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#independent">Independent</a></li>
       <li><a href="#how-i-work">How I work</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#projects">Spotlights</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -131,12 +131,13 @@
 <main id="top">
   <header class="hero wrap">
     <h1>Fabricio Santos</h1>
-    <p class="role">Software Engineer · Backend, Full-Stack, Distributed Systems, AI</p>
+    <p class="role">Software Engineer · Distributed Systems, Regulated FinTech &amp; AI-Assisted Engineering</p>
     <p class="lead">
       Backend engineer at <strong>Zip Co</strong>, designing and shipping compliance, risk and decisioning systems for a platform serving millions of customers.
       Outside work I build products from zero: founding engineer of <strong>inMOBI</strong> and founder of <strong>SimpliCare</strong>.
       Before software, I ran a licensed care business for 10 years, so I build for the people who use the product.
     </p>
+    <p class="lead" style="margin-top:14px;font-size:17px;color:var(--muted)">AI-assisted daily since 2025, with specs, tests and adversarial review as the guardrails. <strong style="color:var(--text)">Open to Senior Software Engineer roles.</strong></p>
     <div class="actions">
       <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>Résumé (PDF)
@@ -180,13 +181,13 @@
         </div>
         <p class="blurb">Buy now, pay later platform serving millions of customers. Backend engineer on compliance, risk, decisioning and rewards services in C# / .NET 8 (DDD, CQRS, event-driven).</p>
         <ul>
-          <li>Designed and led sanctions-monitoring automation: wrote the architecture, built the core pipeline, and modeled the monitoring lifecycle so every state change is auditable. Inactive customers now leave active screening automatically, which cuts regulatory exposure and screening cost.</li>
-          <li>Wrote the architecture for a military active-duty (SCRA) compliance service, aligned several teams on it by working through the open design decisions until almost none were left, and took it into build.</li>
-          <li>Owned a datastore migration end to end, from a document database to SQL, for the promotions and rewards domain: data-model normalization, load testing, a shadow-mode rollout with a kill switch and a backfill. No loss of availability.</li>
+          <li>Architected and led delivery of sanctions-monitoring automation in .NET 8: wrote the design, built the core pipeline, and modeled the monitoring lifecycle so every state change is auditable. Inactive customers now leave active screening automatically, which cuts regulatory exposure and screening cost.</li>
+          <li>Drove technical alignment across engineering, product and compliance for a military active-duty (SCRA) compliance service: wrote the technical design, worked through the open decisions until almost none were left, and took it into build.</li>
+          <li>Led a zero-downtime migration of the promotions and rewards domain from a document database to SQL, end to end: data-model normalization, load testing, a shadow-mode rollout with a kill switch, and a backfill.</li>
           <li>Root-caused a customer-facing bug that wrongly flagged hardship customers as delinquent, shipped the smallest correct fix with a regression test, and explained the cause and resolution in plain language to customer support.</li>
           <li>Built a new customer-facing order-issue reporting flow and helped deliver a decline-reason rollout across five services.</li>
           <li>Ship with rollout safety by default (feature flags, shadow modes, canary gates, kill switches), and leave behind dashboards and runbooks for on-call.</li>
-          <li>Built Claude Code skills for PR review, on-call triage and sprint work. Use AI to pressure-test designs and risk-classify a stale backlog, and review every AI-assisted artifact before it reaches the team.</li>
+          <li>Built Claude Code skills that call the PagerDuty, Dynatrace and Jira APIs for PR review, on-call triage and sprint work. Use agents daily to pressure-test designs and risk-classify a stale backlog, and personally review every AI-assisted artifact before it reaches the team.</li>
         </ul>
         <div class="tags">
           <span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">DDD / CQRS</span><span class="tag">Event-driven</span><span class="tag">Kubernetes</span><span class="tag">Azure</span>
@@ -230,11 +231,11 @@
           <li>Designed and built the platform end to end: Next.js/TypeScript public site and staff back office, Python/FastAPI backend, PostgreSQL + PostGIS, Keycloak SSO, shipped with Docker and GitHub Actions. ~2,100 commits across 8 repositories alongside two other engineers.</li>
           <li>Co-built an OpenAI tool-calling chat assistant that answers property questions through the platform's own services, with PII masking, per-visitor rate limits, a monthly spend cap and automatic fallback. Prices and rankings are always computed by code, never by the model.</li>
           <li>Built a 0–100 opportunity score (location, value, demand) backed by a LightGBM price model tuned with Optuna and tracked in MLflow, with per-region confidence measured on held-out data.</li>
-          <li>Set up contract-first delivery: 20 OpenAPI specs as the single source of truth, generated clients, CI that fails on drift and rejects breaking changes with oasdiff.</li>
+          <li>Designed a spec-to-code workflow: 20 OpenAPI specs are the single source of truth, clients are generated from them, and CI fails on drift and rejects breaking changes with oasdiff, so AI agents can build full-stack features without breaking service boundaries. About 2,250 automated tests back it up.</li>
           <li>Replaced broker spreadsheets with a back office shipped domain by domain behind feature flags: leads, developments, pricing history, media, partner accounts, inventory search and legal documents (45+ migrations).</li>
           <li>Built the data pipeline: multi-source ingestion with duplicate detection (~1 in 4 listings were duplicates) and enrichment from INEGI, DENUE, SHF and OpenStreetMap; backfilled 2.02M points of interest across 7 states.</li>
           <li>Implemented Mexican data-protection (LFPDPPP) rules in code (hashed phone numbers, versioned consent, opt-out enforcement, audit records), verified by 123 compliance tests in CI.</li>
-          <li>Ran delivery with Claude Code agents: parallel sessions per repository, architecture-review agents on plans, adversarial multi-reviewer checks before merge. One 19-issue epic closed in three days with no bugs found in production QA.</li>
+          <li>Orchestrated parallel Claude Code sessions across 8 repositories, with architecture-review agents on plans and adversarial multi-reviewer checks before merge. One 19-issue epic shipped in three days with no bugs found in production QA.</li>
         </ul>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">TypeScript</span><span class="tag">Next.js</span>
@@ -270,51 +271,46 @@
         <dt>Own it end to end</dt><dd>I take business-critical, ambiguous systems from design through production and stay accountable for how they run afterwards.</dd>
         <dt>Design before code</dt><dd>I turn fuzzy regulatory and business problems into written designs that engineering, product and compliance agree on before anyone builds.</dd>
         <dt>Find the real cause</dt><dd>I debug methodically, including in services I don't own, and explain the cause and the fix in plain language to non-engineers.</dd>
-        <dt>Ship safely, verify AI</dt><dd>Feature flags, shadow modes, kill switches and regression tests by default. AI speeds up my work, but I review its output the way I would review a teammate's code.</dd>
+        <dt>AI-assisted, with guardrails</dt><dd>I've built with AI agents daily since 2025, with discipline around them: written specs and contracts first, business logic kept deterministic, parallel agents with adversarial review, and CI gates that catch drift before a human reviews the PR. Anything that reaches customers ships behind feature flags, shadow modes and kill switches.</dd>
       </dl>
     </div>
   </section>
 
   <section id="projects">
     <div class="wrap">
-      <h2>Projects</h2>
+      <h2>Design spotlights</h2>
+      <p style="color:var(--muted);margin:-8px 0 28px">The decisions behind the work above, and why I made them.</p>
       <div class="cards">
         <div class="card">
-          <h3>Sanctions Monitoring Automation</h3>
-          <div class="meta">Zip Co · 2025 – 2026 · C#, .NET 8, event-driven</div>
+          <h3>Auditable sanctions-monitoring lifecycle</h3>
+          <div class="meta">Zip Co · C#, .NET 8, event-driven</div>
           <p><b>Problem:</b> Every customer stayed in ongoing sanctions screening, including many who were no longer active. That added regulatory noise and recurring cost.</p>
-          <p><b>Approach:</b> I designed an auditable monitoring lifecycle and an automated pipeline that moves inactive customers out of active screening, released behind feature flags with a monitoring plan.</p>
-          <p><b>Result:</b> In production and removing inactive customers from screening automatically, with lower screening cost and a full audit trail for compliance.</p>
+          <p><b>Decision:</b> Model monitoring as an explicit lifecycle in which every transition is recorded, instead of a one-off cleanup script, and release it behind feature flags with a monitoring plan.</p>
+          <p><b>Result:</b> In production, inactive customers now leave screening automatically, with a full audit trail for compliance and lower screening cost.</p>
         </div>
         <div class="card">
-          <h3><a href="https://inmobi.co" target="_blank" rel="noopener">inMOBI platform</a></h3>
-          <div class="meta">2026 – Present · Python, TypeScript, PostgreSQL, OpenAI</div>
-          <p><b>Problem:</b> Property buyers in Mexico had no trustworthy way to compare listings, and sales staff tracked pre-sale inventory in spreadsheets.</p>
-          <p><b>Approach:</b> A contract-first platform with a data pipeline over public sources, a scored search, a guarded LLM assistant and a staff back office.</p>
-          <p><b>Result:</b> Live in production. 20 OpenAPI contracts, ~2,250 automated tests, and inventory moved off spreadsheets into one system of record.</p>
+          <h3>Deterministic guardrails around an LLM</h3>
+          <div class="meta">inMOBI · OpenAI API, tool calling, FastAPI</div>
+          <p><b>Problem:</b> A property assistant that invents prices or rankings would mislead buyers and erode trust.</p>
+          <p><b>Decision:</b> The model only calls the platform's own search and detail services; prices, scores and rankings are always computed by code. PII masking, per-visitor limits, a monthly spend cap and automatic fallback wrap every call.</p>
+          <p><b>Result:</b> Live in production, with no number in an answer that came from the model, and with costs and abuse bounded by design.</p>
         </div>
         <div class="card">
-          <h3>AI-Assisted Engineering Workflow</h3>
-          <div class="meta">2025 – Present · Claude Code, MCP, Bash, TypeScript</div>
-          <p><b>Problem:</b> Planning, review and QA across many repositories were slow and inconsistent.</p>
-          <p><b>Approach:</b> Agent skills for PR review with checklists, incident triage and sprint automation, plus parallel agent sessions with adversarial review before merge.</p>
-          <p><b>Result:</b> A 19-issue epic closed in three days with no bugs found in production QA.</p>
+          <h3>Contracts as the guardrail for agents</h3>
+          <div class="meta">inMOBI · OpenAPI, oasdiff, CI, Claude Code</div>
+          <p><b>Problem:</b> Parallel agents working across 8 repositories can quietly break the interfaces between services.</p>
+          <p><b>Decision:</b> Make 20 OpenAPI specs the single source of truth: generate clients from them, fail CI on drift, and reject breaking changes with oasdiff before a human reviews the PR.</p>
+          <p><b>Result:</b> The check caught a real contract bug before it reached code, and a 19-issue epic shipped in three days with no bugs found in production QA.</p>
         </div>
         <div class="card">
-          <h3>SimpliCare</h3>
-          <div class="meta">2025 – Present · Founder · FastAPI, React, Flutter</div>
-          <p><b>Problem:</b> California's 11,000+ licensed residential care facilities run state compliance on paper and spreadsheets, a real risk in audits.</p>
-          <p><b>Approach:</b> A compliance-first platform shaped around the state forms, with health data protected by design and APIs defined before code.</p>
-          <p><b>Result:</b> Core resident, form and billing modules built; in staging, working toward a compliance-minimum launch.</p>
-        </div>
-        <div class="card">
-          <h3>Gondolus</h3>
-          <div class="meta">Co-Founder · 2011 – 2013 · iOS &amp; Android</div>
-          <p><b>Problem:</b> Meeting people nearby with shared interests was hard on mobile.</p>
-          <p><b>Approach:</b> A social discovery app with chat, social feed and proximity-based discovery, built by a team spread across continents that I coordinated.</p>
-          <p><b>Result:</b> 15,000 active users and $25K in seed funding.</p>
+          <h3>Health data protected by design</h3>
+          <div class="meta">SimpliCare · FastAPI, PostgreSQL, Azure</div>
+          <p><b>Problem:</b> Care facilities store SSNs, insurance IDs and medical records, and a leak would hurt vulnerable residents.</p>
+          <p><b>Decision:</b> Encrypt sensitive identifiers at rest and require re-authentication to reveal them, scope access by role per facility, and allow only synthetic data in staging.</p>
+          <p><b>Result:</b> Built into the core modules from day one; production is planned on Azure under a HIPAA business associate agreement.</p>
         </div>
       </div>
+      <p style="color:var(--muted);margin-top:24px"><b style="color:var(--text)">Earlier:</b> co-founded Gondolus (2011–2013), a social discovery app for iOS and Android built by a team across continents that I coordinated. It grew to 15,000 active users and raised $25K in seed funding.</p>
     </div>
   </section>
 
@@ -325,8 +321,8 @@
         <dt>Languages</dt><dd>C#, TypeScript, Python, JavaScript, SQL</dd>
         <dt>Backend</dt><dd>.NET 8, ASP.NET Core, EF Core, FastAPI, SQLAlchemy, Pydantic, Node.js, REST, OpenAPI</dd>
         <dt>Frontend</dt><dd>React 19, Next.js, Redux, Tailwind CSS, Radix UI, Storybook, Electron</dd>
-        <dt>AI &amp; ML</dt><dd>OpenAI API &amp; tool calling, LLM safety controls and evals, LightGBM, Claude Code agents &amp; skills, MCP</dd>
-        <dt>Architecture</dt><dd>Domain-Driven Design, CQRS, Event Sourcing, Microservices, Contract-First APIs, ADRs</dd>
+        <dt>AI &amp; ML</dt><dd>AI-assisted engineering, agentic workflows &amp; multi-agent orchestration, Claude Code (custom skills), MCP, OpenAI API &amp; tool calling, LLM guardrails &amp; evals, LightGBM</dd>
+        <dt>Architecture</dt><dd>Domain-Driven Design, CQRS, Event Sourcing, Microservices, Contract-First / Spec-Driven APIs, ADRs</dd>
         <dt>Cloud &amp; Infra</dt><dd>Azure, Azure DevOps, Kubernetes, Docker, GitHub Actions, nginx, Keycloak (OIDC), Cloudflare R2</dd>
         <dt>Data</dt><dd>SQL Server, PostgreSQL, PostGIS, Redis, event-driven messaging, ETL pipelines</dd>
         <dt>Quality &amp; Ops</dt><dd>pytest, Vitest, Playwright, Chromatic, mypy, Dynatrace, Sentry, Prometheus, PagerDuty</dd>
@@ -348,7 +344,7 @@
     <h2>Contact</h2>
     <div class="contact-grid">
       <div>
-        <h3>Open to software engineering roles.</h3>
+        <h3>Open to Senior Software Engineer roles.</h3>
         <p>Based in Vacaville, CA · open to remote. Send me a message here or reach out on LinkedIn, and I'll get back to you.</p>
         <div class="actions">
           <a class="btn" href="https://www.linkedin.com/in/fjsantos" target="_blank" rel="noopener">LinkedIn</a>
